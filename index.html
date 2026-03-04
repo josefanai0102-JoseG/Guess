@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        body{
+    display: block;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+}
+.container{
+    display: inline-block;
+    margin-top: 50px;
+    background-image: linear-gradient(to top right, grey,rgb(190, 190, 173), lightgreen);
+    padding: 20px;
+    border-radius: 10px;
+    width: 580px;
+}
+h1{
+    color: #0a7c5a;
+}
+#guessInput{
+    padding: 10px;
+    font-size: 16px;
+    width: auto;
+    border: none;
+    border-radius: 10px;
+}
+/* Chrome, Safari, Edge, leh Opera browser te tan */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{
+     -webkit-appearance: none;
+}
+@media (max-width: 600px){
+    .container{
+        width: 90%;
+        flex-direction: column;
+    }
+}
+#btn-click{
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #0a7c5a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#btn-click:hover{
+    background-color: #3cc943;
+    color: white;
+    transition: all 0.3s ease;
+    transform: scale(1.15);
+}
+
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>Guess the Number between 1 and 100</h1>
+    <input type="number" id="guessInput" placeholder="Enter your guess"><br><br>
+    <button onclick="checkGuess()" id="btn-click">Submit Guess</button><br><br>
+    <div id="output"></div></body></div>
+    <script>
+        const output = document.getElementById("output");
+const minNum = 1;
+const maxNum = 100;
+
+// Heng variable te hi pawnah kan dah chhuak ang, tichuan click apiangin a in-reset lo ang
+let randomNumber = Math.floor(Math.random() * (maxNum - minNum + 1)) + minNum;
+let attempts = 0;
+
+function checkGuess() {
+    const guessInput = document.getElementById("guessInput");
+    const userGuess = parseInt(guessInput.value);
+
+    // Number a type lut em tih kan check hmasa phawt ang
+    if (isNaN(userGuess)){
+        output.innerHTML = "Please enter a valid number.😒";
+        return; // Heta tang hian function a tawp nghal ang
+    }
+
+    attempts++; // A guess apiangin attempt a pung ang
+
+    if (userGuess < minNum || userGuess > maxNum){
+        output.innerHTML = "Please enter a number between 1 and 100.😒";
+    }
+    else if(userGuess < randomNumber){
+        output.innerHTML = "Too low! Try again.😁";
+    }
+    else if(userGuess > randomNumber){
+        output.innerHTML = "Too high! Try again.😁";
+    }
+    else if(userGuess === randomNumber){
+        // A GUESS DIK LAI:
+        alert(`Congrats Babe😘💕! You've guessed the number ${randomNumber} in ${attempts} attempts.Game is reset! Try guessing the new number.🙃`);
+        
+        // HETAH HIAN KAN RESET ANG:
+        randomNumber = Math.floor(Math.random() * (maxNum - minNum + 1)) + minNum; // Number thar a siam leh ang
+        attempts = 0; // Attempt 0 ah a let leh ang
+        guessInput.value = ""; // Input box a rawn ti ruak leh ang
+    }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+body{
+    display: block;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+}
+.container{
+    display: inline-block;
+    margin-top: 50px;
+    background-image: linear-gradient(to top right, grey,rgb(190, 190, 173), lightgreen);
+    padding: 20px;
+    border-radius: 10px;
+    width: 580px;
+}
+h1{
+    color: #0a7c5a;
+}
+#guessInput{
+    padding: 10px;
+    font-size: 16px;
+    width: auto;
+    border: none;
+    border-radius: 10px;
+}
+/* Chrome, Safari, Edge, leh Opera browser te tan */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{
+     -webkit-appearance: none;
+}
+@media (max-width: 600px){
+    .container{
+        width: 90%;
+        flex-direction: column;
+    }
+}
+#btn-click{
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #0a7c5a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#btn-click:hover{
+    background-color: #3cc943;
+    color: white;
+    transition: all 0.3s ease;
+    transform: scale(1.15);
+}
+
+    
